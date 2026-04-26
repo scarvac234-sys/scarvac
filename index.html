@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scarvac | سكارفك للتمريض المنزلي - د. معاذ عرفات</title>
+    <meta name="description" content="خدمات تمريض منزلي متميزة في مصر تحت إشراف د. معاذ عرفات. رعاية كبار السن، علاج الجروح VAC، ورعاية ما بعد العمليات.">
+    
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #00a8cc;
+            --bg-light: #f8fbff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --white: #ffffff;
+            --card-bg: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg-light: #0f172a;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --card-bg: #1e293b;
+            --white: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        /* --- Global Components --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,86,179,0.3);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            background: var(--white);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 100px 0;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(0,86,179,0.05) 0%, rgba(0,168,204,0.05) 100%);
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--text-muted);
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 30px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* --- Services --- */
+        .services {
+            padding: 80px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* --- About Section --- */
+        .about {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .about-flex {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-item span {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+        }
+
+        /* --- Booking Form --- */
+        .booking {
+            padding: 80px 0;
+        }
+
+        .booking-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: var(--bg-light);
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        /* --- Testimonials --- */
+        .testimonials {
+            padding: 80px 0;
+            background: var(--bg-light);
+        }
+
+        .testimonial-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .stars { color: #f1c40f; margin-bottom: 10px; }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+
+        .footer-links {
+            margin-bottom: 30px;
+        }
+
+        .footer-links a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; padding: 50px 0; }
+            .hero-content h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .section-title h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <!-- Header / Nav -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">SCARVAC</a>
+            <ul class="nav-links">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#about">عن الدكتور</a></li>
+                <li><a href="#booking">احجز الآن</a></li>
+            </ul>
+            <button class="theme-toggle" id="theme-btn">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content animate__animated animate__fadeInRight">
+                <h1>خدمات تمريض منزلي بأعلى جودة في مصر</h1>
+                <p>رعاية صحية متكاملة في منزلك مع فريق متخصص وبإشراف طبي دقيق. نحن هنا لضمان راحتك وسلامتك على مدار الساعة.</p>
+                <a href="#booking" class="btn btn-primary">احجز زيارة منزلية الآن</a>
+            </div>
+            <div class="hero-image animate__animated animate__zoomIn">
+                <!-- Medical Illustration Icon Placeholder -->
+                <img src="https://img.freepik.com/free-vector/doctor-character-background_1270-84.jpg" alt="Home Nursing">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>خدماتنا الطبية</h2>
+            </div>
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <i class="fas fa-user-nurse"></i>
+                    <h3>تمريض منزلي</h3>
+                    <p>متابعة الحالة الصحية للمريض وقياس العلامات الحيوية بشكل دوري.</p>
+                    <a href="#booking" class="btn btn-primary">اطلب الخدمة</a>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <i class="fas fa-blind"></i>
+                    <h3>رعاية كبار السن</h3>
+                    <p>عناية فائقة للمسنين تشمل التغذية، النظافة الشخصية والمتابعة الطبية.</p>
+                    <a href="#booking" class="btn btn-primary">اطلب الخدمة</a>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <i class="fas fa-band-aid"></i>
+                    <h3>علاج الجروح (VAC)</h3>
+                    <p>تخصصنا المتميز في تقنية الشفط لإغلاق الجروح المعقدة بسرعة وأمان.</p>
+                    <a href="#booking" class="btn btn-primary">اطلب الخدمة</a>
+                </div>
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <i class="fas fa-syringe"></i>
+                    <h3>تركيب محاليل</h3>
+                    <p>تركيب المحاليل والأدوية الوريدية في المنزل بدقة واحترافية.</p>
+                    <a href="#booking" class="btn btn-primary">اطلب الخدمة</a>
+                </div>
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <i class="fas fa-procedures"></i>
+                    <h3>رعاية ما بعد العمليات</h3>
+                    <p>متابعة طبية دقيقة للمرضى بعد الخروج من المستشفى لضمان التعافي.</p>
+                    <a href="#booking" class="btn btn-primary">اطلب الخدمة</a>
+                </div>
+                <!-- Service 6 -->
+                <div class="service-card">
+                    <i class="fas fa-heartbeat"></i>
+                    <h3>رعاية الحالات الحرجة</h3>
+                    <p>طاقم مجهز للتعامل مع حالات الرعاية المركزة (ICU) داخل المنزل.</p>
+                    <a href="#booking" class="btn btn-primary">اطلب الخدمة</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section (Dr. Moaz) -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-flex">
+                <div class="about-text animate__animated animate__fadeInLeft">
+                    <div class="section-title" style="text-align: right;">
+                        <h2>مستر معاذ عرفات</h2>
+                    </div>
+                    <p style="font-size: 1.2rem; margin-bottom: 20px;">مدير ومؤسس Scarvac، خبير في الرعاية الصحية الحرجة والتمريض المنزلي المتقدم.</p>
+                    <ul style="list-style: none; margin-bottom: 20px;">
+                        <li><i class="fas fa-check-circle color-primary"></i> ممرض عناية مركزة (ICU) بخبرة 4 سنوات.</li>
+                        <li><i class="fas fa-check-circle color-primary"></i> متخصص في علاج الجروح بتقنية VAC Therapy.</li>
+                    </ul>
+                    <div class="about-stats">
+                        <div class="stat-item"><span>6+</span>سنوات خبرة</div>
+                        <div class="stat-item"><span>+250</span>حالة ناجحة</div>
+                    </div>
+                </div>
+                <div class="about-text" style="text-align: center;">
+                     <i class="fas fa-user-md" style="font-size: 15rem; color: var(--primary-color);"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="booking" id="booking">
+        <div class="container">
+            <div class="section-title">
+                <h2>حجز موعد / استشارة</h2>
+                <p>املأ البيانات وسيتم تحويلك مباشرة لمحادثة الدكتور عبر واتساب</p>
+            </div>
+            <div class="booking-container">
+                <form id="whatsappForm">
+                    <div class="form-group">
+                        <label>الاسم الكامل</label>
+                        <input type="text" id="name" placeholder="أدخل اسمك" required>
+                    </div>
+                    <div class="form-group">
+                        <label>عمر المريض</label>
+                        <input type="number" id="age" placeholder="أدخل العمر" required>
+                    </div>
+                    <div class="form-group">
+                        <label>العنوان بالتفصيل</label>
+                        <input type="text" id="address" placeholder="المنطقة، الشارع، رقم الشقة" required>
+                    </div>
+                    <div class="form-group">
+                        <label>نوع الخدمة المطلوبة</label>
+                        <select id="service" required>
+                            <option value="">اختر الخدمة</option>
+                            <option value="تمريض منزلي">تمريض منزلي عام</option>
+                            <option value="رعاية كبار سن">رعاية كبار سن</option>
+                            <option value="علاج جروح VAC">علاج جروح (VAC Therapy)</option>
+                            <option value="تركيب محاليل">تركيب محاليل</option>
+                            <option value="رعاية حالات حرجة">رعاية حالات حرجة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>وصف الحالة (اختياري)</label>
+                        <textarea id="notes" rows="4" placeholder="اكتب تفاصيل إضافية هنا..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">إرسال الطلب عبر واتساب <i class="fab fa-whatsapp"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>آراء العملاء</h2>
+            </div>
+            <div class="services-grid">
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"خدمة ممتازة ودقة في المواعيد، الدكتور معاذ شخصية محترفة جداً."</p>
+                    <h4 style="margin-top: 10px;">أحمد م. (القاهرة)</h4>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"أنقذونا في حالة طارئة بالمنزل، التمريض مدرب على أعلى مستوى."</p>
+                    <h4 style="margin-top: 10px;">سارة ل. (الجيزة)</h4>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p>"تقنية الـ VAC وفرت علينا مشوار المستشفى يومياً. شكراً سكارفك."</p>
+                    <h4 style="margin-top: 10px;">محمد ع. (طنطا)</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/201027025327" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <h2 style="margin-bottom: 20px;">SCARVAC</h2>
+            <div class="footer-links">
+                <a href="#home">الرئيسية</a>
+                <a href="#services">الخدمات</a>
+                <a href="#about">عن الدكتور</a>
+                <a href="mailto:moazarafat123321@gmail.com">الايميل</a>
+            </div>
+            <p>تواصل معنا: 01027025327</p>
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid rgba(255,255,255,0.1);">
+            <p>© جميع الحقوق محفوظة - Scarvac | تطوير بواسطة اسامه ياسر</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Dark/Light Mode Toggle ---
+        const themeBtn = document.getElementById('theme-btn');
+        const body = document.body;
+        const icon = themeBtn.querySelector('i');
+
+        // Check for saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            body.setAttribute('data-theme', savedTheme);
+            updateIcon(savedTheme);
+        }
+
+        themeBtn.addEventListener('click', () => {
+            let currentTheme = body.getAttribute('data-theme');
+            let newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+
+        function updateIcon(theme) {
+            if (theme === 'dark') {
+                icon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        // --- WhatsApp Form Logic ---
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const age = document.getElementById('age').value;
+            const address = document.getElementById('address').value;
+            const service = document.getElementById('service').value;
+            const notes = document.getElementById('notes').value;
+            
+            const phoneNumber = "201027025327"; // Dr. Moaz Number
+            
+            const message = `طلب حجز خدمة جديدة من موقع سكارفك:
+--------------------------------
+👤 الاسم: ${name}
+🎂 العمر: ${age}
+📍 العنوان: ${address}
+🏥 الخدمة: ${service}
+📝 ملاحظات: ${notes || 'لا يوجد'}
+--------------------------------`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappUrl, '_blank');
+        });
+
+        // --- Smooth Scrolling ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // --- Scroll Animation Trigger ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__fadeInUp');
+                    entry.target.style.opacity = 1;
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.service-card, .stat-item, .booking-container').forEach(el => {
+            el.style.opacity = 0;
+            el.classList.add('animate__animated');
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
